@@ -9,6 +9,7 @@ on:
 jobs:
   deploy:
     runs-on: ubuntu-latest
+
     steps:
       - name: Checkout
         uses: actions/checkout@v3
@@ -26,7 +27,8 @@ jobs:
           SSH_USER: ${{ secrets.SSH_USER }}
           SSH_HOST: ${{ secrets.SSH_HOST }}
         run: |
-          REMOTE_PATH="/home/${SSH_USER}/domains/skyblue-owl-279437.hostingersite.com//public_html/wp-content/"
+          REMOTE_PATH="/home/${SSH_USER}/domains/skyblue-owl-279437.hostingersite.com/public_html/wp-content/"
+          echo "Syncing wp-content to $REMOTE_PATH ..."
           rsync -azP --delete \
             -e "ssh -p $SSH_PORT -o StrictHostKeyChecking=no" \
             ./wp-content/ \
@@ -39,49 +41,27 @@ jobs:
           SSH_HOST: ${{ secrets.SSH_HOST }}
         run: |
           if [ -f db-dump.sql ]; then
-            rsync -azP -e "ssh -p $SSH_PORT -o StrictHostKeyChecking=no" db-dump.sql ${SSH_USER}@${SSH_HOST}:/home/${SSH_USER}/db-dump.sql
+            echo "Uploading db-dump.sql to remote..."
+            rsync -avz -e "ssh -p $SSH_PORT -o StrictHostKeyChecking=no" db-dump.sql ${SSH_USER}@${SSH_HOST}:/home/${SSH_USER}/db-dump.sql
           else
-            echo "db-dump.sql not found in repo root; skipping DB upload."
+            echo "⚠️ db-dump.sql not found in repo root; skipping DB upload."
           fi
 
-      - name: Import DB on remote (wp-cli preferred)
+      - name: Import DB and replace URLs
         env:
           SSH_PORT: ${{ secrets.SSH_PORT }}
           SSH_USER: ${{ secrets.SSH_USER }}
           SSH_HOST: ${{ secrets.SSH_HOST }}
-          REMOTE_WP_PATH: /home/${{ secrets.SSH_USER }}/domains/skyblue-owl-279437.hostingersite.com//public_html
+          REMOTE_WP_PATH: /home/${{ secrets.SSH_USER }}/domains/skyblue-owl-279437.hostingersite.com/public_html
           OLD_URL: ${{ secrets.OLD_SITE_URL }}
           NEW_URL: ${{ secrets.NEW_SITE_URL }}
         run: |
-          ssh -p $SSH_PORT -o StrictHostKeyChecking=no $SSH_USER@$SSH_HOST "\
-            set -e; \
-            if [ -f /home/$SSH_USER/db-dump.sql ]; then \
-              if command -v wp >/dev/null 2>&1; then \
-                wp --path='$REMOTE_WP_PATH' db import /home/$SSH_USER/db-dump.sql --skip-plugins --skip-themes || true; \
-                wp --path='$REMOTE_WP_PATH' search-replace '$OLD_URL' '$NEW_URL' --all-tables --quiet || true; \
-                wp --path='$REMOTE_WP_PATH' cache flush --quiet || true; \
-                wp --path='$REMOTE_WP_PATH' rewrite flush --quiet || true; \
-              else \
-                if [ -n \"${{ secrets.LIVE_DB_NAME }}\" ]; then \
-                  mysql -u\"${{ secrets.LIVE_DB_USER }}\" -p\"${{ secrets.LIVE_DB_PASSWORD }}\" \"${{ secrets.LIVE_DB_NAME }}\" < /home/$SSH_USER/db-dump.sql; \
-                else \
-                  echo 'WP-CLI not found and DB credentials not provided. Cannot import DB.'; exit 1; \
-                fi; \
-              fi; \
-              rm -f /home/$SSH_USER/db-dump.sql; \
-            else \
-              echo 'No db-dump.sql on remote; skipping import.'; \
-            fi"
-
-      - name: Set recommended permissions (optional)
-        env:
-          SSH_PORT: ${{ secrets.SSH_PORT }}
-          SSH_USER: ${{ secrets.SSH_USER }}
-          SSH_HOST: ${{ secrets.SSH_HOST }}
-        run: |
-          ssh -p $SSH_PORT -o StrictHostKeyChecking=no $SSH_USER@$SSH_HOST "\
-            cd /home/${SSH_USER}/domains/skyblue-owl-279437.hostingersite.com//public_html || exit 0; \
-            find wp-content -type d -exec chmod 755 {} \; || true; \
-            find wp-content -type f -exec chmod 644 {} \; || true; \
-            chown -R ${SSH_USER}:${SSH_USER} wp-content || true \
+          echo "Importing database and replacing URLs..."
+          ssh -p $SSH_PORT -o StrictHostKeyChecking=no $SSH_USER@$SSH_HOST "
+            cd $REMOTE_WP_PATH &&
+            wp db import /home/${SSH_USER}/db-dump.sql --allow-root &&
+            wp search-replace '$OLD_URL' '$NEW_URL' --skip-columns=guid --all-tables --allow-root &&
+            wp option update siteurl '$NEW_URL' --allow-root &&
+            wp option update home '$NEW_URL' --allow-root &&
+            wp cache flush --allow-root
           "
