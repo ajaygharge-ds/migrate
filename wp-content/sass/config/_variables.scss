@@ -1,0 +1,28 @@
+:root {
+  --clr-white: #ffffff;
+  --clr-default: #6e6e6e;
+  // --clr-primary: #ed2127;
+  --clr-primary: #1b1717;
+}
+
+/* font-family */
+$font: "Manrope", sans-serif !important;
+
+/* font-weights */
+
+$font-regular: 400;
+$font-medium: 500;
+$font-semibold: 600;
+$font-bold: 700;
+
+/* breakpoints */
+
+$xxxs: 376px;
+$xxs: 480px;
+$xs: 768px;
+$sm: 980px;
+$md: 1024px;
+$lg: 1280px;
+$xl: 1400px;
+$xxl: 1600px;
+$xxxl: 1920px;

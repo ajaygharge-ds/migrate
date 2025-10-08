@@ -1,0 +1,63 @@
+// bs-banner
+
+.bs-banner {
+  position: relative;
+  padding: 80px 0 40px;
+  background: #eee;
+  height: calc(100vh - 80px);
+
+  .container {
+    // max-width: 1160px;
+    // margin: 0 auto;
+    // padding: 0 16px;
+    max-width: 60%;
+    position: absolute;
+    left: get-vw(40px);
+    top: 50%;
+    transform: translateY(-50%);
+  }
+
+  .kicker {
+    margin: 0 0 8px;
+    font-size: 12px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: #6b7280;
+  }
+
+  .title {
+    margin: 0 0 12px;
+    font-size: clamp(28px, 4vw, 48px);
+    line-height: 1.1;
+    font-weight: 800;
+    color: #111827;
+  }
+
+  .desc {
+    max-width: 640px;
+    margin: 0 0 24px;
+    color: #374151;
+  }
+
+  .btn {
+    display: inline-block;
+    padding: 12px 20px;
+    background: #111827;
+    color: #fff;
+    border-radius: 4px;
+    text-decoration: none;
+  }
+
+  .shape {
+    position: absolute;
+    right: get-vw(40px);
+    top: 50%;
+    transform: translateY(-50%);
+    opacity: 0.3;
+    img {
+      display: block;
+      max-width: 427px;
+      height: auto;
+    }
+  }
+}

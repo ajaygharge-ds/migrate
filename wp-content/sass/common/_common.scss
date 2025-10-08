@@ -1,0 +1,113 @@
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  line-height: initial;
+  font-family: $font;
+  font-weight: $font-regular;
+  background-color: var(--clr-white);
+  color: var(--clr-primary);
+  height: 100%;
+  overflow-x: hidden;
+  font-size: 14px;
+}
+
+.container {
+  box-sizing: border-box;
+}
+
+.grid {
+  display: grid;
+}
+
+.btn {
+  cursor: pointer;
+}
+
+.kicker {
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  font-size: 12px;
+  color: #6b7280;
+}
+
+.title {
+  font-weight: 800;
+}
+
+.desc {
+  color: #374151;
+}
+
+.cm-line-break {
+  display: block;
+}
+
+.cm-hidden {
+  display: none;
+}
+
+.wpcf7-response-output {
+  border: none !important;
+  text-decoration: underline;
+  text-align: center;
+}
+
+.loader {
+  width: rem(24px);
+  height: rem(24px);
+  border: 3px solid #ccc;
+  border-top-color: #000;
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+  display: inline-block;
+  margin-left: rem(10px);
+  vertical-align: middle;
+}
+
+.cm-container {
+  max-width: rem(1170px);
+  width: 100%;
+  margin: 0 auto;
+  @include mq-below($md) {
+    padding: 0 rem(20px);
+  }
+  @include mq-below($xs) {
+    max-width: initial;
+    padding: 0 rem(20px);
+  }
+}
+
+.no-scroll {
+  overflow: hidden;
+}
+@media only screen and (min-width: $xxl) {
+  html {
+    font-size: 18px;
+  }
+}
+
+@media only screen and (min-width: $xxxl) {
+  html {
+    font-size: 19px;
+  }
+  .cm-container {
+    max-width: rem(1370px);
+  }
+}
+@media only screen and (max-width: $md) {
+  html {
+    font-size: 14px;
+  }
+}
+@media only screen and (max-width: $sm) {
+  html {
+    font-size: 12px;
+  }
+}
+@media only screen and (max-width: $xs) {
+  html {
+    font-size: 16px;
+  }
+}

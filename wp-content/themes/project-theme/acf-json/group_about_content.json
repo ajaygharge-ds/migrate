@@ -1,0 +1,382 @@
+{
+    "key": "group_about_content",
+    "title": "About: Content",
+    "fields": [
+        {
+            "key": "field_ab_banner",
+            "label": "Banner",
+            "name": "banner",
+            "type": "group",
+            "layout": "block",
+            "sub_fields": [
+                {
+                    "key": "field_ab_banner_kicker",
+                    "label": "Kicker",
+                    "name": "kicker",
+                    "type": "text"
+                },
+                {
+                    "key": "field_ab_banner_title",
+                    "label": "Title",
+                    "name": "title",
+                    "type": "textarea",
+                    "new_lines": "br"
+                },
+                {
+                    "key": "field_ab_banner_desc",
+                    "label": "Description",
+                    "name": "description",
+                    "type": "textarea",
+                    "new_lines": "br"
+                }
+            ]
+        },
+        {
+            "key": "field_ab_who",
+            "label": "Who We Are",
+            "name": "who_we_are",
+            "type": "group",
+            "layout": "block",
+            "sub_fields": [
+                {
+                    "key": "field_ab_left_img",
+                    "label": "Left Image",
+                    "name": "left_image",
+                    "type": "image",
+                    "return_format": "array",
+                    "preview_size": "large"
+                },
+                {
+                    "key": "field_ab_kicker",
+                    "label": "Section Label",
+                    "name": "kicker",
+                    "type": "text"
+                },
+                {
+                    "key": "field_ab_title",
+                    "label": "Title",
+                    "name": "title",
+                    "type": "textarea",
+                    "new_lines": "br"
+                },
+                {
+                    "key": "field_ab_desc",
+                    "label": "Description",
+                    "name": "description",
+                    "type": "textarea",
+                    "new_lines": "br"
+                },
+                {
+                    "key": "field_ab_counters",
+                    "label": "Counters",
+                    "name": "data_card",
+                    "type": "repeater",
+                    "layout": "table",
+                    "button_label": "Add Counter",
+                    "sub_fields": [
+                        {
+                            "key": "field_ab_counter_number",
+                            "label": "Number",
+                            "name": "number",
+                            "type": "text"
+                        },
+                        {
+                            "key": "field_ab_counter_label",
+                            "label": "Label",
+                            "name": "data_item",
+                            "type": "text"
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "key": "field_ab_team",
+            "label": "Team",
+            "name": "team",
+            "type": "group",
+            "layout": "block",
+            "sub_fields": [
+                {
+                    "key": "field_ab_team_kicker",
+                    "label": "Section Label",
+                    "name": "kicker",
+                    "type": "text"
+                },
+                {
+                    "key": "field_ab_team_title",
+                    "label": "Title",
+                    "name": "title",
+                    "type": "text"
+                },
+                {
+                    "key": "field_ab_team_members",
+                    "label": "Members",
+                    "name": "members",
+                    "type": "repeater",
+                    "layout": "block",
+                    "button_label": "Add Member",
+                    "sub_fields": [
+                        {
+                            "key": "field_ab_team_photo",
+                            "label": "Photo",
+                            "name": "photo",
+                            "type": "image",
+                            "return_format": "array",
+                            "preview_size": "medium"
+                        },
+                        {
+                            "key": "field_ab_team_name",
+                            "label": "Name",
+                            "name": "name",
+                            "type": "text"
+                        },
+                        {
+                            "key": "field_ab_team_role",
+                            "label": "Role",
+                            "name": "role",
+                            "type": "text"
+                        },
+                        {
+                            "key": "field_ab_team_social",
+                            "label": "Social",
+                            "name": "social",
+                            "type": "group",
+                            "layout": "table",
+                            "sub_fields": [
+                                {
+                                    "key": "field_ab_team_fb",
+                                    "label": "Facebook URL",
+                                    "name": "facebook",
+                                    "type": "url"
+                                },
+                                {
+                                    "key": "field_ab_team_tw",
+                                    "label": "Twitter/X URL",
+                                    "name": "twitter",
+                                    "type": "url"
+                                },
+                                {
+                                    "key": "field_ab_team_in",
+                                    "label": "LinkedIn URL",
+                                    "name": "linkedin",
+                                    "type": "url"
+                                }
+                            ]
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "key": "field_ab_quote_band",
+            "label": "Quote Band",
+            "name": "quote_band",
+            "type": "group",
+            "layout": "block",
+            "sub_fields": [
+                {
+                    "key": "field_ab_quote_text",
+                    "label": "Quote",
+                    "name": "quote",
+                    "type": "text"
+                },
+                {
+                    "key": "field_ab_call_box",
+                    "label": "Call Box",
+                    "name": "call_box",
+                    "type": "group",
+                    "layout": "table",
+                    "sub_fields": [
+                        {
+                            "key": "field_ab_call_label",
+                            "label": "Label",
+                            "name": "label",
+                            "type": "text",
+                            "default_value": "Call Us Now"
+                        },
+                        {
+                            "key": "field_ab_call_phone",
+                            "label": "Phone",
+                            "name": "phone",
+                            "type": "text"
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "key": "field_ab_priority",
+            "label": "Priority Section",
+            "name": "priority",
+            "type": "group",
+            "layout": "block",
+            "sub_fields": [
+                {
+                    "key": "field_ab_priority_kicker",
+                    "label": "Section Label",
+                    "name": "kicker",
+                    "type": "text"
+                },
+                {
+                    "key": "field_ab_priority_title",
+                    "label": "Title",
+                    "name": "title",
+                    "type": "textarea",
+                    "new_lines": "br"
+                },
+                {
+                    "key": "field_ab_priority_desc",
+                    "label": "Description",
+                    "name": "description",
+                    "type": "textarea",
+                    "new_lines": "br"
+                },
+                {
+                    "key": "field_ab_priority_button",
+                    "label": "Button",
+                    "name": "button",
+                    "type": "link"
+                },
+                {
+                    "key": "field_ab_priority_img1",
+                    "label": "Image 1",
+                    "name": "image_1",
+                    "type": "image",
+                    "return_format": "array"
+                },
+                {
+                    "key": "field_ab_priority_img2",
+                    "label": "Image 2",
+                    "name": "image_2",
+                    "type": "image",
+                    "return_format": "array"
+                },
+                {
+                    "key": "field_ab_priority_img3",
+                    "label": "Image 3",
+                    "name": "image_3",
+                    "type": "image",
+                    "return_format": "array"
+                }
+            ]
+        },
+        {
+            "key": "field_ab_why",
+            "label": "Why Choose Us",
+            "name": "why_choose",
+            "type": "group",
+            "layout": "block",
+            "sub_fields": [
+                {
+                    "key": "field_ab_why_kicker",
+                    "label": "Section Label",
+                    "name": "kicker",
+                    "type": "text"
+                },
+                {
+                    "key": "field_ab_why_title",
+                    "label": "Title",
+                    "name": "title",
+                    "type": "textarea",
+                    "new_lines": "br"
+                },
+                {
+                    "key": "field_ab_why_desc",
+                    "label": "Description",
+                    "name": "description",
+                    "type": "textarea",
+                    "new_lines": "br"
+                },
+                {
+                    "key": "field_ab_why_video_poster",
+                    "label": "Video Poster",
+                    "name": "video_poster",
+                    "type": "image",
+                    "return_format": "array"
+                },
+                {
+                    "key": "field_ab_why_video_url",
+                    "label": "Video URL",
+                    "name": "video_url",
+                    "type": "url"
+                },
+                {
+                    "key": "field_ab_why_bullets",
+                    "label": "Bullet Points",
+                    "name": "bullets",
+                    "type": "repeater",
+                    "layout": "table",
+                    "button_label": "Add Bullet",
+                    "sub_fields": [
+                        {
+                            "key": "field_ab_why_bullet_text",
+                            "label": "Text",
+                            "name": "text",
+                            "type": "text"
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "key": "field_ab_clients",
+            "label": "Clients Logos",
+            "name": "clients",
+            "type": "repeater",
+            "layout": "table",
+            "button_label": "Add Logo",
+            "sub_fields": [
+                {
+                    "key": "field_ab_client_logo",
+                    "label": "Logo",
+                    "name": "logo",
+                    "type": "image",
+                    "return_format": "array",
+                    "preview_size": "medium"
+                }
+            ]
+        },
+        {
+            "key": "field_ab_cta",
+            "label": "CTA",
+            "name": "cta",
+            "type": "group",
+            "layout": "block",
+            "sub_fields": [
+                {
+                    "key": "field_ab_cta_title",
+                    "label": "Title",
+                    "name": "title",
+                    "type": "textarea",
+                    "new_lines": "br"
+                },
+                {
+                    "key": "field_ab_cta_button",
+                    "label": "Button",
+                    "name": "button",
+                    "type": "link"
+                }
+            ]
+        }
+    ],
+    "location": [
+        [
+            {
+                "param": "page_template",
+                "operator": "==",
+                "value": "about-us-template.php"
+            }
+        ]
+    ],
+    "menu_order": 0,
+    "position": "normal",
+    "style": "default",
+    "label_placement": "top",
+    "instruction_placement": "label",
+    "hide_on_screen": "",
+    "active": true,
+    "description": "",
+    "show_in_rest": 0,
+    "modified": 1759530600
+}

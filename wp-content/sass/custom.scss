@@ -1,0 +1,38 @@
+/*
+Theme Name:   project-theme
+Template:     blankslate
+*/
+
+/*
+  @Author : DigitalSalt
+  @Project : Project
+  @Dev : DigitalSalt Dev
+  @Date : 18/04/2025;
+*/
+
+/* config */
+
+@import "config/mixin";
+@import "config/variables";
+
+/* element */
+@import "elements/elements";
+@import "elements/normalize";
+
+/* common */
+@import "common/btn";
+@import "common/common";
+@import "common/icon";
+
+/* base */
+@import "base/bs-banner";
+@import "base/bs-blogs-details";
+@import "base/bs-footer";
+@import "base/bs-header";
+@import "base/bs-section";
+@import "base/bs-marquee";
+
+/* Module */
+
+/* layout */
+@import "layout/lyt-main";
