@@ -1,4 +1,4 @@
-name: Deploy WordPress to Hostinger
+name: Deploy ACF Header/Footer Options
 
 on:
   push:
@@ -7,61 +7,46 @@ on:
   workflow_dispatch:
 
 jobs:
-  deploy:
+  deploy-acf:
     runs-on: ubuntu-latest
 
     steps:
-      - name: Checkout
+      # 1️⃣ Checkout the repository
+      - name: Checkout repository
         uses: actions/checkout@v3
         with:
           fetch-depth: 0
 
-      - name: Setup SSH agent
+      # 2️⃣ Setup SSH agent
+      - name: Setup SSH
         uses: webfactory/ssh-agent@v0.7.0
         with:
           ssh-private-key: ${{ secrets.SSH_PRIVATE_KEY }}
 
-      - name: Sync full wp-content (themes, plugins, uploads) and reflect deletions
+      # 3️⃣ Upload the JSON file to the server
+      - name: Upload ACF header/footer JSON
         env:
           SSH_PORT: ${{ secrets.SSH_PORT }}
           SSH_USER: ${{ secrets.SSH_USER }}
           SSH_HOST: ${{ secrets.SSH_HOST }}
         run: |
-          REMOTE_PATH="/home/${SSH_USER}/domains/skyblue-owl-279437.hostingersite.com/public_html/wp-content/"
-          echo "Syncing wp-content to $REMOTE_PATH ..."
-          rsync -azP --delete \
-            -e "ssh -p $SSH_PORT -o StrictHostKeyChecking=no" \
-            ./wp-content/ \
-            ${SSH_USER}@${SSH_HOST}:$REMOTE_PATH
+          rsync -avz -e "ssh -p $SSH_PORT -o StrictHostKeyChecking=no" \
+          ./acf-header-footer.json \
+          ${SSH_USER}@${SSH_HOST}:/home/${SSH_USER}/acf-header-footer.json
 
-      - name: Upload DB dump to remote (if present)
+      - name: Update ACF header/footer options via WP-CLI
         env:
           SSH_PORT: ${{ secrets.SSH_PORT }}
           SSH_USER: ${{ secrets.SSH_USER }}
           SSH_HOST: ${{ secrets.SSH_HOST }}
         run: |
-          if [ -f db-dump.sql ]; then
-            echo "Uploading db-dump.sql to remote..."
-            rsync -avz -e "ssh -p $SSH_PORT -o StrictHostKeyChecking=no" db-dump.sql ${SSH_USER}@${SSH_HOST}:/home/${SSH_USER}/db-dump.sql
-          else
-            echo "⚠️ db-dump.sql not found in repo root; skipping DB upload."
-          fi
-
-      - name: Import DB and replace URLs
-        env:
-          SSH_PORT: ${{ secrets.SSH_PORT }}
-          SSH_USER: ${{ secrets.SSH_USER }}
-          SSH_HOST: ${{ secrets.SSH_HOST }}
-          REMOTE_WP_PATH: /home/${{ secrets.SSH_USER }}/domains/skyblue-owl-279437.hostingersite.com/public_html
-          OLD_URL: ${{ secrets.OLD_SITE_URL }}
-          NEW_URL: ${{ secrets.NEW_SITE_URL }}
-        run: |
-          echo "Importing database and replacing URLs..."
           ssh -p $SSH_PORT -o StrictHostKeyChecking=no $SSH_USER@$SSH_HOST "
-            cd $REMOTE_WP_PATH &&
-            wp db import /home/${SSH_USER}/db-dump.sql --allow-root &&
-            wp search-replace '$OLD_URL' '$NEW_URL' --skip-columns=guid --all-tables --allow-root &&
-            wp option update siteurl '$NEW_URL' --allow-root &&
-            wp option update home '$NEW_URL' --allow-root &&
+            cd /home/${SSH_USER}/domains/skyblue-owl-279437.hostingersite.com/public_html &&
+            wp eval '
+              \$json = file_get_contents(\"/home/${SSH_USER}/acf-header-footer.json\");
+              \$data = json_decode(\$json, true);
+              if(isset(\$data[\"header\"])) { update_field(\"header\", \$data[\"header\"], \"option\"); }
+              if(isset(\$data[\"footer\"])) { update_field(\"footer\", \$data[\"footer\"], \"option\"); }
+            ' --allow-root &&
             wp cache flush --allow-root
           "
