@@ -1,66 +1,35 @@
-name: Incremental Deploy WordPress via SSH
+name: Deploy WordPress to Hostinger
 
 on:
   push:
     branches:
       - main
+  workflow_dispatch:
 
 jobs:
   deploy:
     runs-on: ubuntu-latest
 
     steps:
-      - name: Checkout repository
+      - name: Checkout
         uses: actions/checkout@v3
         with:
-          fetch-depth: 0 # Full history for accurate diff
+          fetch-depth: 0
 
-      - name: Setup SSH
+      - name: Setup SSH agent
         uses: webfactory/ssh-agent@v0.7.0
         with:
           ssh-private-key: ${{ secrets.SSH_PRIVATE_KEY }}
 
-      - name: Prepare lists of changed and deleted files
-        run: |
-          # Get list of added or modified files in wp-content
-          git diff --name-only --diff-filter=AM HEAD^ HEAD | grep '^wp-content/' > changed-files.txt || true
-          echo "Changed files:"
-          cat changed-files.txt || echo "No changed wp-content files found."
-
-          # Get list of deleted files in wp-content
-          git diff --name-only --diff-filter=D HEAD^ HEAD | grep '^wp-content/' > deleted-files.txt || true
-          echo "Deleted files:"
-          cat deleted-files.txt || echo "No deleted wp-content files found."
-
-      - name: Deploy added/modified files
+      - name: Sync full wp-content (themes, plugins, uploads) and reflect deletions
         env:
           SSH_PORT: ${{ secrets.SSH_PORT }}
           SSH_USER: ${{ secrets.SSH_USER }}
           SSH_HOST: ${{ secrets.SSH_HOST }}
-          REMOTE_WP_PATH: /home/${{ secrets.SSH_USER }}/domains/skyblue-owl-279437.hostingersite.com/public_html
         run: |
-          if [ -s changed-files.txt ]; then
-            echo "Deploying modified/added files..."
-            rsync -avz --files-from=changed-files.txt \
-              -e "ssh -p $SSH_PORT -o StrictHostKeyChecking=no" \
-              ./ \
-              ${SSH_USER}@${SSH_HOST}:${REMOTE_WP_PATH}/
-          else
-            echo "No changed files to upload."
-          fi
-
-      - name: Remove deleted files from server
-        env:
-          SSH_PORT: ${{ secrets.SSH_PORT }}
-          SSH_USER: ${{ secrets.SSH_USER }}
-          SSH_HOST: ${{ secrets.SSH_HOST }}
-          REMOTE_WP_PATH: /home/${{ secrets.SSH_USER }}/domains/skyblue-owl-279437.hostingersite.com/public_html
-        run: |
-          if [ -s deleted-files.txt ]; then
-            echo "Removing deleted files from server..."
-            ssh -p $SSH_PORT -o StrictHostKeyChecking=no ${SSH_USER}@${SSH_HOST} "\
-              cd ${REMOTE_WP_PATH} && xargs -d '\n' rm -f < ~/deleted-files.txt || true \
-            "
-          else
-            echo "No deleted files to remove."
-          fi
+          REMOTE_PATH="/home/${SSH_USER}/domains/skyblue-owl-279437.hostingersite.com/public_html/wp-content/"
+          echo "Syncing wp-content to $REMOTE_PATH ..."
+          rsync -azP --delete \
+            -e "ssh -p $SSH_PORT -o StrictHostKeyChecking=no" \
+            ./wp-content/ \
+            ${SSH_USER}@${SSH_HOST}:$REMOTE_PATH
