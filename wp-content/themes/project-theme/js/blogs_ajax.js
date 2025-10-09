@@ -13,11 +13,11 @@ jQuery(function ($) {
     $btn.hide();
     $loader.show();
 
-    $.post(trooBlogsAjax.ajaxurl, {
+    $.post(blogsAjax.ajaxurl, {
       action: "load_more_blogs",
       paged: paged,
       per_page: postsPerPage,
-      _ajax_nonce: trooBlogsAjax.nonce,
+      _ajax_nonce: blogsAjax.nonce,
     }).done(function (res) {
       if (res.success && res.data.html) {
         $(".posts-grid").append(res.data.html);

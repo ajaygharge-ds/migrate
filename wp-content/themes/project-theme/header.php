@@ -57,11 +57,9 @@ $template_slug = get_page_template_slug();
 $template_classes = [
     'home-template.php'    => 'typ-home',
     'about-us-template.php'   => 'typ-about',
-    'what-we-do-template.php'   => 'typ-what',
-    'contact-us.php' => 'typ-contact',
+    'contact-template.php' => 'typ-contact',
     'news-archive.php' => 'typ-news',
-    'blogs-archive.php' => 'typ-blogs',
-    'career-archive.php'      => 'typ-career',
+    'archive.php' => 'typ-blogs',
 ];
 
 // Default to empty

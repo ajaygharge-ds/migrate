@@ -1,5 +1,31 @@
 // lyt-main
 
 .lyt-main {
-  
+  &.typ-about,
+  &.typ-blogs,
+  &.typ-news {
+    .bs-section {
+      &.typ-blogs-media {
+        .title {
+          color: var(--clr-light-blue);
+        }
+      }
+      &.typ-contact {
+        .heading {
+          .title {
+            color: var(--clr-light-blue);
+          }
+        }
+        .address-wrap {
+          .title {
+            color: var(--clr-white-8);
+          }
+        }
+      }
+    }
+  }
+  //   &.typ-news {
+  //     background-color: var(--clr-body-bg);
+  //     color: var(--clr-white);
+  //   }
 }

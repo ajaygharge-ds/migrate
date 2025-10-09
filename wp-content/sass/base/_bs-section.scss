@@ -674,4 +674,427 @@
       }
     }
   }
+  &.typ-blogs-news {
+    padding-top: get-vw(150px);
+    @include mq-below($xs) {
+      padding-top: rem(90px);
+    }
+    .sec-head {
+      display: flex;
+      gap: get-vw(24px);
+      align-items: center;
+      flex-direction: column;
+      width: 100%;
+      margin-bottom: get-vw(104px);
+      @include mq-below($xs) {
+        margin-bottom: rem(60px);
+        gap: rem(18px);
+      }
+    }
+    .blogs-ban {
+      display: flex;
+      gap: get-vw(24px);
+      width: 100%;
+      height: 100%;
+      @include mq-below($xs) {
+        flex-direction: column;
+        gap: rem(18px);
+      }
+    }
+    .featured-img-abs {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      z-index: 0;
+    }
+    .title {
+      width: get-vw(735px);
+      font-size: get-vw(20px);
+      font-weight: $font-bold;
+      color: var(--clr-light-blue);
+      text-align: center;
+      margin-bottom: get-vw(5px);
+      @include mq-below($xs) {
+        width: 100%;
+        text-align: center;
+        font-size: rem(16px);
+        margin-bottom: rem(5px);
+      }
+    }
+    .sub-title {
+      width: get-vw(735px);
+      font-size: get-vw(34px);
+      font-weight: $font-medium;
+      text-align: center;
+      @include mq-below($xs) {
+        width: rem(372px);
+        font-size: rem(20px);
+      }
+      @include mq-below($xxs) {
+        width: 100%;
+      }
+    }
+    .news-blog1 {
+      height: get-vw(540px);
+      width: get-vw(800px);
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      padding: get-vw(35px) get-vw(33px) get-vw(34px) get-vw(33px);
+      border-radius: get-vw(24px);
+      position: relative;
+      z-index: 3;
+      overflow: hidden;
+      @include mq-below($xs) {
+        width: 100%;
+        height: rem(450px);
+        padding: rem(24px);
+        border-radius: rem(20px);
+      }
+      @include mq-below($xxs) {
+        height: rem(280px);
+      }
+      &::before {
+        content: "";
+        position: absolute;
+        width: 100%;
+        height: get-vw(151px);
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background: linear-gradient(180deg, rgba(102, 102, 102, 0) 0%, rgba(0, 0, 0, 0.329) 57.28%, rgba(0, 0, 0, 0.7) 100%);
+        backdrop-filter: blur(1px);
+        z-index: 1;
+      }
+      &:first-child {
+        flex: 60%;
+        @include mq-below($xs) {
+          flex: auto;
+        }
+      }
+      &:last-child {
+        flex: 40%;
+        @include mq-below($xs) {
+          flex: auto;
+        }
+      }
+      &.gradient-blue {
+        position: relative;
+        &::before {
+          content: "";
+          background: var(--clr-gradient-bluenew);
+          position: absolute;
+          top: 0;
+          bottom: 0;
+          left: 0;
+          right: 0;
+          z-index: 0;
+          width: 100%;
+          height: 100%;
+        }
+      }
+      .image {
+        transition: all 0.4s ease;
+      }
+      &.active-component {
+        &::after {
+          content: "";
+          position: absolute;
+          width: 100%;
+          height: get-vw(127.29px);
+          background: url(./static-assets/card-back2.png);
+          background-repeat: no-repeat;
+          background-size: cover;
+          left: 0;
+          top: 40%;
+          @include mq-below($xs) {
+            height: rem(120px);
+            background: url(./static-assets/about/news-media-ab.png);
+            background-size: cover;
+            top: 30%;
+            background-repeat: no-repeat;
+          }
+        }
+        .card-cont {
+          &::after {
+            content: "";
+            position: absolute;
+            bottom: 0;
+            width: get-vw(102px);
+            height: get-vw(315px);
+            background: url(./static-assets/card-lines.png);
+            background-size: contain;
+            background-repeat: no-repeat;
+            right: get-vw(51px);
+            transition: all 4s ease-in;
+            @include mq-below($xs) {
+              width: rem(60px);
+              height: rem(185px);
+              right: rem(30px);
+            }
+          }
+        }
+      }
+      .tags-wrap {
+        display: flex;
+        gap: get-vw(11px);
+        z-index: 3;
+        margin-bottom: get-vw(14px);
+        @include mq-below($xs) {
+          margin-left: rem(4px);
+          margin-bottom: rem(12px);
+          gap: rem(10px);
+        }
+      }
+      .tags {
+        width: get-vw(71px);
+        height: get-vw(27px);
+        border-radius: get-vw(30px);
+        border: 1px solid rgba(255, 255, 255, 0.13);
+        background-color: rgba(255, 255, 255, 0.13);
+        font-size: get-vw(12px);
+        font-weight: $font-semibold;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        @include mq-below($xs) {
+          width: rem(71px);
+          height: rem(27px);
+          font-size: rem(11.5px);
+          border-radius: rem(25px);
+        }
+        @include mq-below($xxs) {
+          height: rem(23px);
+        }
+      }
+      .card-cont {
+        width: 100%;
+        z-index: 3;
+      }
+      .main-title {
+        font-size: get-vw(24px);
+        font-weight: $font-medium;
+        margin-bottom: get-vw(12px);
+        text-align: left;
+        @include mq-below($xs) {
+          font-size: rem(14px);
+          margin-bottom: rem(12px);
+        }
+      }
+      .btn {
+        font-size: get-vw(14px);
+        max-width: max-content;
+        width: 100%;
+        font-weight: $font-bold;
+        color: var(--clr-violet-bg);
+        position: relative;
+        transition: all 0.3s ease;
+        @include mq-below($xs) {
+          font-size: rem(14px);
+          .btn {
+            display: none;
+          }
+        }
+      }
+    }
+    .swiper-wrapper1 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: get-vw(25px) get-vw(28px);
+      @include mq-below($xs) {
+        display: flex;
+        flex-direction: column;
+        gap: rem(30px);
+      }
+    }
+    .card-link {
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      top: 0;
+      left: 0;
+      bottom: 0;
+      right: 0;
+      z-index: 10;
+    }
+    .btn-wrap {
+      width: 100%;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      margin: get-vw(76px) 0;
+      @include mq-below($xs) {
+        margin: rem(50px) 0;
+      }
+    }
+    .swiper-slide1 {
+      height: get-vw(398px);
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      gap: get-vw(20px);
+      padding: get-vw(35px) get-vw(33px) get-vw(34px) get-vw(33px);
+      border-radius: get-vw(24px);
+      position: relative;
+      z-index: 3;
+      overflow: hidden;
+      &::after {
+        content: "";
+        position: absolute;
+        width: 100%;
+        height: get-vw(151px);
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background: linear-gradient(180deg, rgba(102, 102, 102, 0) 0%, rgba(0, 0, 0, 0.329) 57.28%, rgba(0, 0, 0, 0.7) 100%);
+        backdrop-filter: blur(1px);
+        z-index: 1;
+      }
+      @include mq-below($xs) {
+        width: 100%;
+        gap: rem(15px);
+        height: rem(480px);
+        padding: rem(12px);
+        border-radius: rem(20px);
+      }
+      @include mq-below($xxs) {
+        height: rem(280px);
+      }
+      &.gradient-blue {
+        position: relative;
+        &::before {
+          content: "";
+          background: var(--clr-gradient-blue);
+          position: absolute;
+          top: 0;
+          bottom: 0;
+          left: 0;
+          right: 0;
+          z-index: 0;
+          width: 100%;
+          height: 100%;
+        }
+      }
+      &.green-gradient {
+        position: relative;
+        &::after {
+          content: "";
+          background: var(--clr-gradient-lightblue);
+          position: absolute;
+          top: 0;
+          bottom: 0;
+          left: 0;
+          right: 0;
+          z-index: -1;
+          width: 100%;
+          height: 100%;
+        }
+        .tags {
+          color: #36483e;
+          border: 1px solid rgba(0, 0, 0, 0.2);
+        }
+        .card-title {
+          font-size: get-vw(24px);
+          color: var(--clr-black-8);
+          @include mq-below($xs) {
+            font-size: rem(14px);
+          }
+        }
+      }
+      .image {
+        transition: all 0.4s ease;
+      }
+      .tags-wrap {
+        display: flex;
+        gap: get-vw(11px);
+        z-index: 3;
+        @include mq-below($xs) {
+          margin-left: rem(4px);
+          margin-bottom: auto;
+          gap: rem(10px);
+        }
+      }
+      .tags {
+        width: get-vw(71px);
+        height: get-vw(27px);
+        border-radius: get-vw(30px);
+        border: 1px solid rgba(255, 255, 255, 0.13);
+        background-color: rgba(255, 255, 255, 0.13);
+        font-size: get-vw(12px);
+        font-weight: $font-semibold;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        @include mq-below($xs) {
+          width: rem(71px);
+          height: rem(27px);
+          font-size: rem(11.5px);
+          border-radius: rem(25px);
+        }
+        @include mq-below($xxs) {
+          height: rem(23px);
+        }
+      }
+      .card-cont {
+        width: 100%;
+        z-index: 3;
+        @include mq-below($xs) {
+          width: rem(217px);
+        }
+        @include mq-below($xs) {
+          width: 100%;
+        }
+      }
+      .card-title {
+        width: 100%;
+        font-size: get-vw(16px);
+        font-weight: $font-semibold;
+        margin-bottom: get-vw(12px);
+        text-align: left;
+        color: var(--clr-white-8);
+        display: -webkit-box;
+        -webkit-line-clamp: 2;
+        -webkit-box-orient: vertical;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        @include mq-below($xs) {
+          font-size: rem(16px);
+          margin-bottom: rem(12px);
+        }
+      }
+      .card-desc {
+        font-size: get-vw(12px);
+        font-weight: $font-regular;
+        color: var(--clr-white-5);
+        display: -webkit-box;
+        -webkit-line-clamp: 2;
+        -webkit-box-orient: vertical;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        @include mq-below($xs) {
+          font-size: rem(12px);
+        }
+      }
+      .btn {
+        max-width: max-content;
+        width: 100%;
+        font-size: get-vw(14px);
+        font-weight: $font-bold;
+        color: var(--clr-violet-bg);
+        position: relative;
+        transition: all 0.3s ease;
+
+        @include mq-below($xs) {
+          font-size: rem(14px);
+          .btn {
+            display: none;
+          }
+        }
+      }
+    }
+  }
 }
