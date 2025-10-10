@@ -23,8 +23,8 @@ jobs:
       - name: Prepare list of changed files
         id: changed-files
         run: |
-          git fetch origin main
-          git diff --name-only origin/main...HEAD | grep '^wp-content/' > changed-files.txt || true
+          git fetch origin main --depth=2
+          git diff --name-only HEAD^ HEAD | grep '^wp-content/' > changed-files.txt || true
 
           echo "Changed files:"
           cat changed-files.txt || echo "No changed wp-content files found."
