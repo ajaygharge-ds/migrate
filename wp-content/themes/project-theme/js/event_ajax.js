@@ -3,7 +3,7 @@ jQuery(function ($) {
   const postsPerPage = 6;
   let loading = false;
 
-  $(".btn-wrap").on("click", ".view-more-events", function (e) {
+  $(".btn-wrap").on("click", ".view-more-event", function (e) {
     e.preventDefault();
     if (loading) return;
     loading = true;
@@ -13,11 +13,11 @@ jQuery(function ($) {
     $btn.hide();
     $loader.show();
 
-    $.post(eventsAjax.ajaxurl, {
-      action: "load_more_events",
+    $.post(eventAjax.ajaxurl, {
+      action: "load_more_event",
       paged: paged,
       per_page: postsPerPage,
-      _ajax_nonce: eventsAjax.nonce,
+      _ajax_nonce: eventAjax.nonce,
     }).done(function (res) {
       if (res.success && res.data.html) {
         $(".posts-grid").append(res.data.html);

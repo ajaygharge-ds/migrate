@@ -75,6 +75,15 @@ add_action('wp_enqueue_scripts', function () {
             // 'total'   => 1,
         ]);
     }
+    if (is_page_template('event-archive.php')) {
+        wp_enqueue_script('event-ajax', get_stylesheet_directory_uri() . '/js/event_ajax.js', ['jquery'], null, true);
+        wp_localize_script('event-ajax', 'eventAjax', [
+            'ajaxurl' => admin_url('admin-ajax.php'),
+            'nonce'   => wp_create_nonce('event_nonce'),
+            // 'exclude' => [],
+            // 'total'   => 1,
+        ]);
+    }
 });
 
 // AJAX HANDLER: Load More Blogs

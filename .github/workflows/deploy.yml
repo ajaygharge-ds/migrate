@@ -13,27 +13,35 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v3
         with:
-          fetch-depth: 0 # ensures full history for diff
+          fetch-depth: 0 # Full history for diff
 
       - name: Setup SSH
         uses: webfactory/ssh-agent@v0.7.0
         with:
           ssh-private-key: ${{ secrets.SSH_PRIVATE_KEY }}
 
-      - name: Prepare list of changed files
-        id: changed-files
+      - name: Prepare lists of changed and deleted files
         run: |
           git fetch origin main
-          git diff --name-only origin/main...HEAD | grep '^wp-content/' > changed-files.txt || true
+          git checkout main
 
+          # Added or modified files
+          git diff --name-only --diff-filter=AM HEAD^ HEAD | grep '^wp-content/' > changed-files.txt || true
           echo "Changed files:"
           cat changed-files.txt || echo "No changed wp-content files found."
-          echo "files=$(cat changed-files.txt | xargs)" >> $GITHUB_OUTPUT
 
-      - name: Deploy only changed wp-content files
+          # Deleted files
+          git diff --name-only --diff-filter=D HEAD^ HEAD | grep '^wp-content/' > deleted-files.txt || true
+          echo "Deleted files:"
+          cat deleted-files.txt || echo "No deleted wp-content files found."
+
+      - name: Deploy added/modified files
         run: |
-          echo "Deploying changed files to server..."
-          rsync -avz --files-from=changed-files.txt \
-            -e "ssh -p ${{ secrets.SSH_PORT }} -o StrictHostKeyChecking=no" \
-            ./ \
-            ${{ secrets.SSH_USER }}@${{ secrets.SSH_HOST }}:/home/${{ secrets.SSH_USER }}/domains/skyblue-owl-279437.hostingersite.com/public_html/
+          if [ -s changed-files.txt ]; then
+            rsync -avz --files-from=changed-files.txt \
+              -e "ssh -p ${{ secrets.SSH_PORT }} -o StrictHostKeyChecking=no" \
+              ./ \
+              ${{ secrets.SSH_USER }}@${{ secrets.SSH_HOST }}:/home/${{ secrets.SSH_USER }}/domains/skyblue-owl-279437.hostingersite.com/public_html/
+          else
+            echo "No changed files to upload."
+          fi
