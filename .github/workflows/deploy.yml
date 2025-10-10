@@ -33,3 +33,35 @@ jobs:
             -e "ssh -p $SSH_PORT -o StrictHostKeyChecking=no" \
             ./wp-content/ \
             ${SSH_USER}@${SSH_HOST}:$REMOTE_PATH
+
+      - name: Upload DB dump to remote (if present)
+        env:
+          SSH_PORT: ${{ secrets.SSH_PORT }}
+          SSH_USER: ${{ secrets.SSH_USER }}
+          SSH_HOST: ${{ secrets.SSH_HOST }}
+        run: |
+          if [ -f db-dump.sql ]; then
+            echo "Uploading db-dump.sql to remote..."
+            rsync -avz -e "ssh -p $SSH_PORT -o StrictHostKeyChecking=no" db-dump.sql ${SSH_USER}@${SSH_HOST}:/home/${SSH_USER}/db-dump.sql
+          else
+            echo "⚠️ db-dump.sql not found in repo root; skipping DB upload."
+          fi
+
+      - name: Import DB and replace URLs
+        env:
+          SSH_PORT: ${{ secrets.SSH_PORT }}
+          SSH_USER: ${{ secrets.SSH_USER }}
+          SSH_HOST: ${{ secrets.SSH_HOST }}
+          REMOTE_WP_PATH: /home/${{ secrets.SSH_USER }}/domains/skyblue-owl-279437.hostingersite.com/public_html
+          OLD_URL: ${{ secrets.OLD_SITE_URL }}
+          NEW_URL: ${{ secrets.NEW_SITE_URL }}
+        run: |
+          echo "Importing database and replacing URLs..."
+          ssh -p $SSH_PORT -o StrictHostKeyChecking=no $SSH_USER@$SSH_HOST "
+            cd $REMOTE_WP_PATH &&
+            wp db import /home/${SSH_USER}/db-dump.sql --allow-root &&
+            wp search-replace '$OLD_URL' '$NEW_URL' --skip-columns=guid --all-tables --allow-root &&
+            wp option update siteurl '$NEW_URL' --allow-root &&
+            wp option update home '$NEW_URL' --allow-root &&
+            wp cache flush --allow-root
+          "
