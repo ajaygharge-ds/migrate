@@ -53,7 +53,7 @@ $query = new WP_Query($args);
                 </div>
                 <?php if ($query->max_num_pages > 1) : ?>
                     <div class="btn-wrap">
-                        <a href="javascript:void(0);" class="btn btn-solid view-more-events">
+                        <a href="javascript:void(0);" class="btn btn-solid view-more-event">
                             View More
                         </a>
                         <div class="loader" style="display:none;"></div>
